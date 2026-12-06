@@ -1,4 +1,4 @@
-# Farzin Call Popup for Issabel
+# Call Popup for Issabel
 
 [English](#english) | [فارسی](#فارسی)
 
@@ -88,7 +88,7 @@ Never commit the central deployment key, device keys, or AMI credentials. The Is
 
 ## فارسی
 
-### پاپ‌آپ تماس فرزین برای Issabel
+### پاپ‌آپ تماس برای Issabel
 
 اعلان تماس ویندوزی برای Issabel، همراه با پنل مرکزی، کلید جداگانه برای هر دستگاه، سرویس ویندوزی برای ارسال وضعیت و نصب‌کنندهٔ مرحله‌ای ویندوز.
 
