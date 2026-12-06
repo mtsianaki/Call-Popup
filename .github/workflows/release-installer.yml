@@ -46,5 +46,11 @@ jobs:
           $version = $env:GITHUB_REF_NAME.TrimStart('v')
           $issabelPackage = Join-Path $env:GITHUB_WORKSPACE "CallPopup-Issabel-v$version.zip"
           if (-not (Test-Path -LiteralPath $issabelPackage -PathType Leaf)) { throw 'The Issabel package was not produced.' }
-          gh release create $env:GITHUB_REF_NAME $installer.FullName $issabelPackage --title "Call Popup $env:GITHUB_REF_NAME" --generate-notes
-          if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE" }
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $installer.FullName $issabelPackage --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $tag $installer.FullName $issabelPackage --repo $env:GITHUB_REPOSITORY --title "Call Popup $tag" --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Release publishing failed with exit code $LASTEXITCODE" }
