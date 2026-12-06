@@ -12,12 +12,46 @@ Windows call notifications for Issabel, with a central dashboard, per-device cre
 
 ### Quick start
 
-1. Copy `CallPopup-Issabel-v2.4.zip` to `/root` on Issabel and follow [the Issabel installation guide](docs/INSTALL-ISSABEL.fa.md).
+1. Download [`CallPopup-Issabel-v2.4.0.zip`](https://github.com/mtsianaki/Call-Popup/releases/download/v2.4.0/CallPopup-Issabel-v2.4.0.zip), copy it to `/root` on Issabel, and follow [the Issabel installation guide](docs/INSTALL-ISSABEL.fa.md).
 2. Sync extensions and register each computer in the **Call Popup** menu.
-3. Download `CallPopup-Setup-v2.4.0.exe` from GitHub Releases. Create a device key for that computer in Issabel.
+3. Download [`CallPopup-Setup-v2.4.0.exe`](https://github.com/mtsianaki/Call-Popup/releases/download/v2.4.0/CallPopup-Setup-v2.4.0.exe) from GitHub Releases. Create a device key for that computer in Issabel.
 4. Run Setup as a local administrator, enter the HTTPS API URL, assigned extension, and device key, then finish the wizard.
 
 See the [Windows installation guide](docs/INSTALL-WINDOWS.fa.md) and [GitHub publishing guide](docs/PUBLISH-GITHUB.fa.md). The full Persian project guide is [README.fa.md](README.fa.md).
+
+### Install after download
+
+#### Issabel
+
+Use WinSCP (SFTP) to copy `CallPopup-Issabel-v2.4.0.zip` to `/root` on the Issabel server. Then connect to Issabel as `root` and run:
+
+```bash
+cd /root
+if ! command -v unzip >/dev/null 2>&1; then
+  if command -v dnf >/dev/null 2>&1; then dnf install -y unzip; else yum install -y unzip; fi
+fi
+unzip -t /root/CallPopup-Issabel-v2.4.0.zip
+unzip -o /root/CallPopup-Issabel-v2.4.0.zip -d /root
+cd /root/CallPopup-Issabel-v2.4.0/server
+chmod 750 install.sh
+bash ./install.sh
+systemctl is-active call-popup.service
+```
+
+#### Windows
+
+Download `CallPopup-Setup-v2.4.0.exe` to the current user's Downloads folder. In Issabel, sync extensions, register the computer, assign its actual extension, and copy its device key. Open PowerShell as the same user and run:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$setup = Join-Path $env:USERPROFILE 'Downloads\CallPopup-Setup-v2.4.0.exe'
+if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) {
+    throw "Installer not found: $setup"
+}
+Start-Process -FilePath $setup -Verb RunAs
+```
+
+Approve the Windows UAC prompt. In the installer, enter the actual HTTPS API address for Issabel, the assigned extension, and that computer's device key; then choose **Next → Install → Finish**. Use a local Windows Administrator account; Domain Admin is not required. The sample IPs in the guides are reserved documentation addresses and must be replaced with your real addresses.
 
 ### Features
 
@@ -62,12 +96,48 @@ Never commit the central deployment key, device keys, or AMI credentials. The Is
 
 ### شروع سریع
 
-1. فایل `CallPopup-Issabel-v2.4.zip` را در مسیر `/root` روی Issabel قرار دهید و [راهنمای نصب Issabel](docs/INSTALL-ISSABEL.fa.md) را اجرا کنید.
+1. [`CallPopup-Issabel-v2.4.0.zip`](https://github.com/mtsianaki/Call-Popup/releases/download/v2.4.0/CallPopup-Issabel-v2.4.0.zip) را دانلود کنید، با WinSCP در مسیر `/root` روی Issabel کپی کنید و [راهنمای نصب Issabel](docs/INSTALL-ISSABEL.fa.md) را اجرا کنید.
 2. داخلی‌ها را همگام کنید و هر کامپیوتر را از منوی **Call Popup** ثبت کنید.
-3. فایل `CallPopup-Setup-v2.4.0.exe` را از بخش **Releases** گیت‌هاب دانلود کنید. در Issabel برای آن کامپیوتر یک کلید دستگاه بسازید.
+3. فایل [`CallPopup-Setup-v2.4.0.exe`](https://github.com/mtsianaki/Call-Popup/releases/download/v2.4.0/CallPopup-Setup-v2.4.0.exe) را از بخش **Releases** گیت‌هاب دانلود کنید. در Issabel برای آن کامپیوتر یک کلید دستگاه بسازید.
 4. نصب‌کننده را با دسترسی Administrator محلی اجرا کنید، آدرس HTTPS مربوط به API، داخلی تخصیص‌یافته و کلید همان دستگاه را وارد کنید و مراحل نصب را به پایان برسانید.
 
 برای جزئیات بیشتر، [راهنمای نصب ویندوز](docs/INSTALL-WINDOWS.fa.md)، [راهنمای انتشار در GitHub](docs/PUBLISH-GITHUB.fa.md) و [نسخهٔ مستقل فارسی راهنمای پروژه](README.fa.md) را ببینید.
+
+### نصب بعد از دانلود فایل‌ها
+
+#### Issabel
+
+با **WinSCP** و اتصال **SFTP** فایل `CallPopup-Issabel-v2.4.0.zip` را در مسیر `/root` سرور Issabel کپی کنید. سپس با SSH و کاربر `root` به سرور وصل شوید و این دستورها را همان‌جا اجرا کنید:
+
+```bash
+cd /root
+if ! command -v unzip >/dev/null 2>&1; then
+  if command -v dnf >/dev/null 2>&1; then dnf install -y unzip; else yum install -y unzip; fi
+fi
+unzip -t /root/CallPopup-Issabel-v2.4.0.zip
+unzip -o /root/CallPopup-Issabel-v2.4.0.zip -d /root
+cd /root/CallPopup-Issabel-v2.4.0/server
+chmod 750 install.sh
+bash ./install.sh
+systemctl is-active call-popup.service
+```
+
+اگر دستور آخر `active` نشان داد، سرویس اجراست. پیش از نصب مطمئن شوید سرور Issabel پشتیبانی می‌شود و نسخهٔ پشتیبان دارید.
+
+#### ویندوز
+
+فایل `CallPopup-Setup-v2.4.0.exe` را در پوشهٔ Downloads کاربر ذخیره کنید. در پنل Issabel داخلی‌ها را همگام کنید، کامپیوتر را ثبت کنید، داخلی واقعی همان دستگاه و کلید دستگاه را بردارید. سپس PowerShell را با همان کاربر باز کنید و اجرا کنید:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$setup = Join-Path $env:USERPROFILE 'Downloads\CallPopup-Setup-v2.4.0.exe'
+if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) {
+    throw "فایل نصب پیدا نشد: $setup"
+}
+Start-Process -FilePath $setup -Verb RunAs
+```
+
+در پنجرهٔ نصب، درخواست UAC را تأیید کنید. آدرس HTTPS واقعی Issabel، داخلی تخصیص‌یافته و کلید همان دستگاه را وارد کنید و **Next → Install → Finish** را بزنید. حساب باید Administrator محلی ویندوز باشد؛ Domain Admin لازم نیست. IPهای نمونهٔ راهنما رزروشده و صرفاً مستنداتی هستند؛ آن‌ها را با آدرس واقعی خودتان جایگزین کنید.
 
 ### امکانات
 

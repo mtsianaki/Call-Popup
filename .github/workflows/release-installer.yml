@@ -23,6 +23,19 @@ jobs:
         shell: pwsh
         run: .\build-release.ps1
 
+      - name: Package Issabel files
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $packageName = "CallPopup-Issabel-v$version"
+          $staging = Join-Path $env:RUNNER_TEMP $packageName
+          New-Item -ItemType Directory -Force -Path $staging | Out-Null
+          Copy-Item .\server -Destination (Join-Path $staging 'server') -Recurse -Force
+          New-Item -ItemType Directory -Force -Path (Join-Path $staging 'docs') | Out-Null
+          Copy-Item .\docs\INSTALL-ISSABEL.fa.md -Destination (Join-Path $staging 'docs\INSTALL-ISSABEL.fa.md') -Force
+          $archive = Join-Path $env:GITHUB_WORKSPACE "$packageName.zip"
+          Compress-Archive -Path $staging -DestinationPath $archive -CompressionLevel Optimal -Force
+
       - name: Attach installer to GitHub Release
         shell: pwsh
         env:
@@ -30,5 +43,8 @@ jobs:
         run: |
           $installer = Get-ChildItem .\release\CallPopup-Setup-v*.exe | Select-Object -First 1
           if (-not $installer) { throw 'The Windows installer was not produced.' }
-          gh release create $env:GITHUB_REF_NAME $installer.FullName --title "Call Popup $env:GITHUB_REF_NAME" --generate-notes
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $issabelPackage = Join-Path $env:GITHUB_WORKSPACE "CallPopup-Issabel-v$version.zip"
+          if (-not (Test-Path -LiteralPath $issabelPackage -PathType Leaf)) { throw 'The Issabel package was not produced.' }
+          gh release create $env:GITHUB_REF_NAME $installer.FullName $issabelPackage --title "Call Popup $env:GITHUB_REF_NAME" --generate-notes
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE" }

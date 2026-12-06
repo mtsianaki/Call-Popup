@@ -1,6 +1,7 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$ApiBaseUrl = 'https://192.168.3.254/modules/call_popup/api/',
+    # Reserved documentation address; pass the actual Issabel API URL when running this script.
+    [string]$ApiBaseUrl = 'https://198.51.100.44/modules/call_popup/api/',
     [string]$LocalIp,
     [string]$ExePath,
     [switch]$Apply

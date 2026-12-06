@@ -14,16 +14,27 @@
 - برای کامپیوتر ثبت‌شده، **تعویض کلید** را بزنید و کلید تازه را کپی کنید. کلید قبلی همان دستگاه دیگر معتبر نخواهد بود.
 - کلید هر دستگاه را فقط در Setup همان کامپیوتر وارد کنید. کلید استقرار مرکزی صفحهٔ تنظیمات برای Setup لازم نیست.
 
-اطلاعات باید با مقصد تطبیق داشته باشد. برای نمونه، در شبکهٔ فعلی کامپیوتر `192.168.3.150` به داخلی `100` تخصیص دارد.
+اطلاعات باید با مقصد تطبیق داشته باشد. در مثال مستنداتی، کامپیوتر `203.0.113.150` به داخلی چهاررقمی `4100` تخصیص دارد. این IPها از بازه‌های رزروشدهٔ مستندات هستند و باید با آدرس‌ها و داخلی‌های واقعی محیط خودتان جایگزین شوند.
 
 ## ۲. اجرای نصب‌کننده
 
-از **GitHub → Releases**، فایل `CallPopup-Setup-v2.4.0.exe` را دریافت کنید. روی آن راست‌کلیک کرده و **Run as administrator** را بزنید. در صفحهٔ اتصال وارد کنید:
+فایل [`CallPopup-Setup-v2.4.0.exe`](https://github.com/mtsianaki/Call-Popup/releases/download/v2.4.0/CallPopup-Setup-v2.4.0.exe) را از **GitHub → Releases** در پوشهٔ Downloads بگیرید. در PowerShell معمولیِ همان کاربر اجرا کنید:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$setup = Join-Path $env:USERPROFILE 'Downloads\CallPopup-Setup-v2.4.0.exe'
+if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) {
+    throw "فایل نصب پیدا نشد: $setup"
+}
+Start-Process -FilePath $setup -Verb RunAs
+```
+
+در پنجرهٔ نصب، **Next** را بزنید. در صفحهٔ اتصال وارد کنید:
 
 | فیلد | مقدار نمونه |
 | --- | --- |
-| HTTPS API base URL | `https://192.168.3.254/modules/call_popup/api/` |
-| Assigned extension | داخلی ثبت‌شده برای همین IP، مثلاً `100` |
+| HTTPS API base URL | `https://198.51.100.44/modules/call_popup/api/` |
+| Assigned extension | داخلی ثبت‌شده برای همین IP، مثلاً `4100` |
 | Device key | کلید ۶۴ کاراکتری ساخته‌شده برای همین کامپیوتر |
 
 بعد **Next → Install → Finish** را بزنید. Setup ابتدا آدرس، کلید، داخلی و IP را با Issabel تطبیق می‌دهد؛ سپس فایل‌ها را نصب می‌کند، کلید را با DPAPI ویندوز محافظت می‌کند، سرویس خودکار را ایجاد و اجرا می‌کند و برنامهٔ سینی را باز می‌کند. سرور Issabel باید ابتدا به نسخهٔ همین بسته ارتقا داده شده باشد.

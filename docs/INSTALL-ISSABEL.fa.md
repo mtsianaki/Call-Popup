@@ -1,6 +1,6 @@
 # نصب Call Popup روی Issabel
 
-این راهنما فرض می‌کند فایل `CallPopup-Issabel-v2.4.zip` را با SCP یا روش مورد تأیید شما در `/root` سرور Issabel کپی کرده‌اید و با کاربر `root` وارد شده‌اید.
+این راهنما فرض می‌کند فایل [`CallPopup-Issabel-v2.4.0.zip`](https://github.com/mtsianaki/Call-Popup/releases/download/v2.4.0/CallPopup-Issabel-v2.4.0.zip) را با WinSCP یا روش مورد تأیید شما در مسیر `/root` سرور Issabel کپی کرده‌اید و با کاربر `root` وارد شده‌اید.
 
 ## ۱. استخراج بسته
 
@@ -10,8 +10,8 @@
 sudo -i
 cd /root
 
-if [ ! -f /root/CallPopup-Issabel-v2.4.zip ]; then
-  echo 'فایل /root/CallPopup-Issabel-v2.4.zip پیدا نشد؛ ابتدا ZIP را به /root کپی کنید.'
+if [ ! -f /root/CallPopup-Issabel-v2.4.0.zip ]; then
+  echo 'فایل /root/CallPopup-Issabel-v2.4.0.zip پیدا نشد؛ ابتدا ZIP را به /root کپی کنید.'
   exit 1
 fi
 
@@ -23,20 +23,20 @@ if ! command -v unzip >/dev/null 2>&1; then
   fi
 fi
 
-unzip -t /root/CallPopup-Issabel-v2.4.zip
-unzip -o /root/CallPopup-Issabel-v2.4.zip -d /root
+unzip -t /root/CallPopup-Issabel-v2.4.0.zip
+unzip -o /root/CallPopup-Issabel-v2.4.0.zip -d /root
 ```
 
 بعد از استخراج، این پوشه باید وجود داشته باشد:
 
 ```text
-/root/CallPopup-Issabel-v2.4/server
+/root/CallPopup-Issabel-v2.4.0/server
 ```
 
 ## ۲. اجرای نصاب
 
 ```bash
-cd /root/CallPopup-Issabel-v2.4/server
+cd /root/CallPopup-Issabel-v2.4.0/server
 chmod 750 install.sh
 bash ./install.sh
 ```
@@ -54,10 +54,10 @@ asterisk -rx "manager show users"
 
 در مرورگر، وارد پنل Issabel شوید و از منوی **Call Popup** ابتدا داخلی‌ها را همگام کنید. سپس نام کامپیوتر، IP، داخلی و فعال‌بودن اعلان را در صفحهٔ **کامپیوترها** ثبت کنید.
 
-نشانی API ویندوز باید از روی گواهی HTTPS سرور معتبر باشد. نمونهٔ شبکهٔ فعلی:
+نشانی API ویندوز باید با گواهی HTTPS سرور معتبر باشد. نشانی زیر فقط نمونهٔ مستنداتی از بازهٔ رزروشده است؛ آن را با نشانی واقعی Issabel خودتان جایگزین کنید:
 
 ```text
-https://192.168.3.254/modules/call_popup/api/
+https://198.51.100.44/modules/call_popup/api/
 ```
 
 اگر گواهی برای IP صادر نشده است، از نام DNS موجود در گواهی استفاده کنید و مطمئن شوید کامپیوترهای ویندوز به HTTPS سرور دسترسی دارند.
@@ -69,14 +69,14 @@ https://192.168.3.254/modules/call_popup/api/
 ## حذف
 
 ```bash
-cd /root/CallPopup-Issabel-v2.4/server
+cd /root/CallPopup-Issabel-v2.4.0/server
 bash ./uninstall.sh
 ```
 
 برای حذف داده‌های ذخیره‌شده نیز:
 
 ```bash
-cd /root/CallPopup-Issabel-v2.4/server
+cd /root/CallPopup-Issabel-v2.4.0/server
 bash ./uninstall.sh remove-data
 ```
 

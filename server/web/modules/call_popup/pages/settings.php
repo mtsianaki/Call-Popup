@@ -43,7 +43,7 @@ function cpPageSettings()
     $hasDeploymentKey=cpSetting('deployment_key_hash','')!=='';
     $buttonLabel=$hasDeploymentKey?'تعویض کلید استقرار':'ساخت کلید استقرار';
     $confirm=$hasDeploymentKey?' onsubmit="return confirm(\'تعویض کلید، توکن‌های استقرار مرکزی قبلی را باطل می‌کند. ادامه می‌دهید؟\')"':'';
-    $body.='<div class="cp-card"><h3>اتصال برنامهٔ ویندوزی</h3><p>کلید استقرار برای اسکریپتی است که از کامپیوتر مدیریت شما با WinRM اجرا می‌شود. کلیدهای اختصاصی کلاینت برای هر کامپیوتر جدا هستند و کلید استقرار روی آن‌ها نصب نمی‌شود.</p><form method="post"'.$confirm.'>'.cpCsrfField().'<input type="hidden" name="action" value="deployment_key"><button class="cp-btn '.($hasDeploymentKey?'secondary':'good').'" type="submit">'.$buttonLabel.'</button></form><p class="cp-muted">فهرست مقصد از کامپیوترهای فعال ثبت‌شده در صفحهٔ «کامپیوترها» ساخته می‌شود. نشانی API پیش‌فرض: <code class="cp-ltr">https://192.168.3.254/modules/call_popup/api/</code></p></div>';
+    $body.='<div class="cp-card"><h3>اتصال برنامهٔ ویندوزی</h3><p>کلید استقرار برای اسکریپتی است که از کامپیوتر مدیریت شما با WinRM اجرا می‌شود. کلیدهای اختصاصی کلاینت برای هر کامپیوتر جدا هستند و کلید استقرار روی آن‌ها نصب نمی‌شود.</p><form method="post"'.$confirm.'>'.cpCsrfField().'<input type="hidden" name="action" value="deployment_key"><button class="cp-btn '.($hasDeploymentKey?'secondary':'good').'" type="submit">'.$buttonLabel.'</button></form><p class="cp-muted">فهرست مقصد از کامپیوترهای فعال ثبت‌شده در صفحهٔ «کامپیوترها» ساخته می‌شود. نمونهٔ مستنداتی API: <code class="cp-ltr">https://198.51.100.44/modules/call_popup/api/</code>؛ آدرس واقعی Issabel را جایگزین کنید.</p></div>';
     return cpLayout('تنظیمات',$body,'settings');
 }
 ?>

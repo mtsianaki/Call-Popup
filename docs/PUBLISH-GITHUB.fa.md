@@ -6,7 +6,7 @@
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$zip = Join-Path $env:USERPROFILE 'Downloads\CallPopup-Issabel-v2.4.zip'
+$zip = Join-Path $env:USERPROFILE 'Downloads\CallPopup-Issabel-v2.4-GitHub.zip'
 $destination = 'C:\Install'
 $project = Join-Path $destination 'CallPopup-Issabel-v2.4'
 
@@ -40,7 +40,7 @@ git tag v2.4.0
 git push origin v2.4.0
 ```
 
-فایل `.github/workflows/release-installer.yml` سورس را روی runner ویندوزی می‌سازد، Inno Setup را اجرا می‌کند و `CallPopup-Setup-v2.4.0.exe` را به Release همان tag پیوست می‌کند. در تنظیمات repository، GitHub Actions باید فعال باشد و workflow اجازهٔ نوشتن Release داشته باشد.
+فایل `.github/workflows/release-installer.yml` سورس را روی runner ویندوزی می‌سازد، Inno Setup را اجرا می‌کند، بستهٔ Issabel را آماده می‌کند و هر دو فایل `CallPopup-Setup-v2.4.0.exe` و `CallPopup-Issabel-v2.4.0.zip` را به Release همان tag پیوست می‌کند. در تنظیمات repository، GitHub Actions باید فعال باشد و workflow اجازهٔ نوشتن Release داشته باشد.
 
 ## ساخت دستی روی ویندوز
 
@@ -56,7 +56,23 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\build-release.ps1'
 release\CallPopup-Setup-v2.4.0.exe
 ```
 
-سپس در GitHub از **Releases → Draft a new release** یک Release با tag `v2.4.0` بسازید و همین فایل را به آن اضافه کنید.
+برای ساخت بستهٔ Issabel نیز در PowerShell ریشهٔ پروژه این دستورها را اجرا کنید:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$packageName = 'CallPopup-Issabel-v2.4.0'
+$packageRoot = Join-Path (Get-Location) "release\$packageName"
+$archive = Join-Path (Get-Location) "release\$packageName.zip"
+
+New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot 'server') | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot 'docs') | Out-Null
+Copy-Item '.\server\*' -Destination (Join-Path $packageRoot 'server') -Recurse -Force
+Copy-Item '.\docs\INSTALL-ISSABEL.fa.md' -Destination (Join-Path $packageRoot 'docs\INSTALL-ISSABEL.fa.md') -Force
+Compress-Archive -Path $packageRoot -DestinationPath $archive -Force
+Test-Path -LiteralPath $archive
+```
+
+سپس در GitHub از **Releases → Draft a new release** یک Release با tag `v2.4.0` بسازید و هر دو فایل `release\CallPopup-Setup-v2.4.0.exe` و `release\CallPopup-Issabel-v2.4.0.zip` را به آن اضافه کنید.
 
 ## مواردی که نباید commit شوند
 

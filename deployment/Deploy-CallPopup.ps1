@@ -1,9 +1,11 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$ApiBaseUrl = 'https://192.168.3.254/modules/call_popup/api/',
+    # Reserved documentation address; pass the actual Issabel API URL when running this script.
+    [string]$ApiBaseUrl = 'https://198.51.100.44/modules/call_popup/api/',
 
-    [string]$StartIp = '192.168.3.100',
-    [string]$EndIp = '192.168.3.160',
+    # Reserved TEST-NET example range; override with the intended device range.
+    [string]$StartIp = '203.0.113.100',
+    [string]$EndIp = '203.0.113.160',
     [string]$WinRMUser = 'Administrator',
     [string]$ExePath,
     [switch]$Apply
@@ -43,7 +45,7 @@ function Get-IPv4Range {
 if ($env:OS -ne 'Windows_NT') { throw 'این اسکریپت باید از Windows PowerShell اجرا شود.' }
 $uri = $null
 if (-not [Uri]::TryCreate($ApiBaseUrl, [UriKind]::Absolute, [ref]$uri) -or $uri.Scheme -ne 'https') {
-    throw 'آدرس API باید HTTPS معتبر باشد؛ مقدار پیش‌فرض پنل شما https://192.168.3.254/modules/call_popup/api/ است.'
+    throw 'آدرس API باید HTTPS معتبر باشد؛ نمونهٔ مستنداتی: https://198.51.100.44/modules/call_popup/api/ . آدرس واقعی Issabel را وارد کنید.'
 }
 $apiEndpoint = $uri.AbsoluteUri.TrimEnd('/') + '/deployment-export.php'
 $targetIps = Get-IPv4Range -First $StartIp -Last $EndIp
