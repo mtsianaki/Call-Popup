@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">Call Popup for Issabel</title>
+  <desc id="desc">Windows call notifications and service monitoring for Issabel</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101b2f"/>
+      <stop offset="1" stop-color="#172b46"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22c1c3"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="1184" height="264" rx="34" fill="url(#bg)"/>
+  <circle cx="150" cy="140" r="82" fill="#203c5a"/>
+  <path d="M113 91c-9 5-15 17-11 31 13 40 43 70 83 83 14 4 26-2 31-11l10-17c3-6 2-12-4-16l-24-16c-6-4-12-3-16 2l-12 15c-16-8-28-20-36-36l15-12c5-4 6-10 2-16l-16-24c-4-6-10-7-16-4z" fill="url(#accent)"/>
+  <circle cx="225" cy="82" r="11" fill="#fbbf24"/>
+  <text x="286" y="122" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700">CALL POPUP</text>
+  <text x="289" y="169" fill="#8fe6d0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="3">FOR ISSABEL</text>
+  <text x="289" y="218" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="20">Windows notifications · Service monitoring · Guided installer</text>
+  <path d="M980 68h142" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M1006 103h116" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M1030 138h92" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M1054 173h68" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <path d="M1078 208h44" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+</svg>

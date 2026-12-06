@@ -1,0 +1,17 @@
+# Windows build output
+client/CallPopup/bin/
+client/CallPopup/obj/
+client/CallPopup/dist/
+release/*.exe
+
+# Local server backups, databases and logs
+*.sqlite3
+*.log
+*.bak*
+*.tmp
+
+# IDE and OS files
+.vs/
+.idea/
+Thumbs.db
+Desktop.ini

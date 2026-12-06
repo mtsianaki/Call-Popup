@@ -1,0 +1,21 @@
+[Unit]
+Description=Call Popup AMI event collector
+After=network.target asterisk.service
+Wants=asterisk.service
+
+[Service]
+Type=simple
+User=asterisk
+Group=asterisk
+ExecStart=/usr/bin/python3 /opt/call-popup/daemon/call_popup_service.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths=/opt/call-popup/data
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
