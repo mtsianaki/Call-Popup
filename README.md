@@ -60,7 +60,7 @@ Approve the Windows UAC prompt. In the installer, enter the actual HTTPS API add
 - Automatic Windows service installation and a 60-second service heartbeat.
 - A separate tray application for showing notifications in the signed-in user's desktop session.
 - Unique device credentials protected with Windows DPAPI.
-- A guided Inno Setup installer and a GitHub Actions workflow that publishes the installer when a version tag is pushed.
+- A guided Inno Setup installer and a GitHub Actions workflow that publishes the Windows installer and Issabel ZIP when a version tag is pushed.
 - Issabel installation with prerequisite checks and a dated backup.
 
 ### Requirements
@@ -146,7 +146,7 @@ Start-Process -FilePath $setup -Verb RunAs
 - نصب خودکار سرویس ویندوزی و ارسال وضعیت سرویس هر ۶۰ ثانیه.
 - برنامهٔ جداگانهٔ سینی ویندوز برای نمایش اعلان‌ها در نشست کاربر واردشده.
 - محافظت از کلید اختصاصی هر دستگاه با Windows DPAPI.
-- نصب‌کنندهٔ مرحله‌ای Inno Setup و گردش GitHub Actions برای ساخت و انتشار نصب‌کننده با ارسال تگ نسخه.
+- نصب‌کنندهٔ مرحله‌ای Inno Setup و گردش GitHub Actions برای ساخت و انتشار نصب‌کنندهٔ ویندوز و ZIP ایزابل با ارسال تگ نسخه.
 - نصب Issabel همراه با بررسی پیش‌نیازها و تهیهٔ نسخهٔ پشتیبان تاریخ‌دار.
 
 ### پیش‌نیازها
